@@ -37,6 +37,12 @@ spring:
                 - name: CircuitBreaker
                   args:
                     name: transactionCB
+           - id: auth-service
+             uri: lb://AUTH-SERVICE
+             predicates:
+                 -path=/auth/**, /oauth2/**
+             filter: 
+                - StripPrefix=1
 eureka:
   client:
     service-url:
