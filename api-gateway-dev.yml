@@ -48,6 +48,18 @@ spring:
                   args:
                     name: transactionCB
 
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+
+            - id: auth-oauth2-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/oauth2/**
+
 eureka:
   client:
     service-url:
